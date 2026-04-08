@@ -1,0 +1,41 @@
+﻿<Window x:Class="Fitness.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Менеджер тренувань" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Ліва частина (тренування) -->
+        <StackPanel Grid.Column="0" Margin="10">
+            <TextBlock Text="Тренування" FontWeight="Bold"/>
+            <TextBlock Text="Назва:" Margin="0,5"/>
+            <TextBox x:Name="WorkoutNameBox" Text="" Margin="0,0,0,5"/>
+            <Button Content="Додати тренування" Click="AddWorkout_Click" Margin="0,0,0,5"/>
+            <Button Content="Видалити тренування" Click="RemoveWorkout_Click" Margin="0,0,0,5"/>
+            <ListBox x:Name="WorkoutList" SelectionChanged="WorkoutList_SelectionChanged" Height="200"/>
+        </StackPanel>
+
+        <!-- Права частина (вправи) -->
+        <StackPanel Grid.Column="1" Margin="10">
+            <TextBlock Text="Вправи" FontWeight="Bold"/>
+            <TextBlock Text="Назва:" Margin="0,5"/>
+            <TextBox x:Name="ExerciseNameBox" Text="" Margin="0,0,0,5"/>
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                <StackPanel>
+                    <TextBlock Text="Підходи:"/>
+                    <TextBox x:Name="SetsBox" Text="" Width="50"/>
+                </StackPanel>
+                <StackPanel Margin="10,0,0,0">
+                    <TextBlock Text="Повторення:"/>
+                    <TextBox x:Name="RepsBox" Text="" Width="50"/>
+                </StackPanel>
+            </StackPanel>
+            <Button Content="Додати вправу" Click="AddExercise_Click" Margin="0,0,0,5"/>
+            <Button Content="Видалити вправу" Click="RemoveExercise_Click" Margin="0,0,0,5"/>
+            <ListBox x:Name="ExerciseList" Height="200"/>
+        </StackPanel>
+    </Grid>
+</Window>
